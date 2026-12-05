@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Extract project ZIP if uploaded as archive
         run: |
@@ -21,9 +23,9 @@ jobs:
               unzip -o "$z" -d _unzipped
             done
             if [ -f "_unzipped/settings.gradle.kts" ]; then
-              cp -rn _unzipped/* . 2>/dev/null || cp -r _unzipped/* .
+              cp -rf _unzipped/* .
             elif [ -f "_unzipped/ShizukuDataMover/settings.gradle.kts" ]; then
-              cp -r _unzipped/ShizukuDataMover/* .
+              cp -rf _unzipped/ShizukuDataMover/* .
             fi
             rm -rf _unzipped
           fi
